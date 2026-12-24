@@ -35,7 +35,7 @@ LumaPlane.with(pixels: gray, width: 640, height: 480) { plane in
 }
 ```
 
-`LumaPlane`은 8비트 흑백 픽셀을 가리키는 값입니다. 애플 기기에서는 `CGImage`에서 바로 만드는 `LumaPlane.with(_:_:)`도 컴파일되도록 해 두었으나(`#if canImport(CoreGraphics)`), 그 부분은 아직 맥에서 돌려 보지 않았습니다. 마찬가지로 `PhotoOrientation(_: CGImagePropertyOrientation)`도 맥에서 확인하지 못했습니다.
+`LumaPlane`은 8비트 흑백 픽셀을 가리키는 값입니다. 애플 기기에서는 `CGImage`에서 바로 만드는 `LumaPlane.with(_:_:)`도 있습니다(`#if canImport(CoreGraphics)`). 이것과 `PhotoOrientation(_: CGImagePropertyOrientation)`은 맥에서 컴파일은 되지만 전용 테스트가 없습니다.
 
 ## 못 하는 것
 
@@ -50,7 +50,7 @@ LumaPlane.with(pixels: gray, width: 640, height: 480) { plane in
 swift test
 ```
 
-XCTest 52개입니다. 리눅스(swift:6.0 도커 이미지, 네트워크 없음)에서 52개 모두 통과했습니다. 맥에서는 아직 돌려 보지 않았습니다. `.github/workflows/ci.yml`이 macOS와 Ubuntu에서 같은 테스트를 돌리도록 해 두었습니다. 테스트 그림은 모두 코드로 그린 사각형과 무늬입니다.
+XCTest 52개입니다. 리눅스(swift:6.0 도커 이미지, 네트워크 없음)에서 52개 모두 통과했습니다. GitHub의 맥(macOS)과 Ubuntu에서도 같은 테스트가 통과했습니다(`.github/workflows/ci.yml`). 테스트 그림은 모두 코드로 그린 사각형과 무늬입니다.
 
 테스트가 다루는 것: 뒤집힌(시계 반대 방향) 사각형, 나비 넥타이 꼴과 한 줄로 납작한 사각형, 한 점으로 모인 사각형, 거의 한 줄인 얇은 변환, 완전히 어두운 그림과 아주 작은(0x0 포함) 그림, 사진 끝에 닿은 모서리, 기울어진 틀, 손떨림과 밝기 변화, 글자 없는 화면끼리 비교.
 
