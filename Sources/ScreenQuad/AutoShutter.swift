@@ -14,6 +14,17 @@ public struct AutoShutter {
         public var focusing = false
         public var exposureError: Float = 0
         public var busy = false
+
+        // 저절로 생기는 초기화는 패키지 안에서만 보인다. 밖에서도 만들 수 있게 직접 적는다.
+        public init(following: Bool = false, rotationRate: Double = 0, changePercent: Double? = nil,
+                    focusing: Bool = false, exposureError: Float = 0, busy: Bool = false) {
+            self.following = following
+            self.rotationRate = rotationRate
+            self.changePercent = changePercent
+            self.focusing = focusing
+            self.exposureError = exposureError
+            self.busy = busy
+        }
     }
 
     public static let needStable = 3
